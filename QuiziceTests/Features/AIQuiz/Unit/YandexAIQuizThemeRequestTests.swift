@@ -27,8 +27,9 @@ final class YandexAIQuizThemeRequestTests: YandexAIQuizThemeServiceTestCase {
             XCTAssertNil(body["prompt"])
             XCTAssertEqual(
                 body["model"] as? String,
-                "gpt://\(YandexAIQuizThemeService.projectID)/aliceai-llm/latest"
+                "gpt://\(YandexAIQuizThemeService.projectID)/glm-5.4/latest"
             )
+            XCTAssertEqual(body["reasoning"] as? [String: String], ["effort": "low"])
             XCTAssertEqual(body["temperature"] as? Double, 0.3)
             XCTAssertEqual(body["max_output_tokens"] as? Int, 2507)
             XCTAssertEqual(body["store"] as? Bool, false)

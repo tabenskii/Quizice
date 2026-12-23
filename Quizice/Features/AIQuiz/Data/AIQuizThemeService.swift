@@ -407,9 +407,10 @@ final class YandexAIQuizThemeService: AIQuizThemeServiceProtocol {
                 throw YandexAIQuizThemeServiceError.requestEncodingFailed
             }
             requestData = try JSONSerialization.data(withJSONObject: [
-                "model": "gpt://\(Self.projectID)/aliceai-llm/latest",
+                "model": "gpt://\(Self.projectID)/glm-5.4/latest",
                 "instructions": Self.instructions(questionCount: questionCount),
                 "input": input,
+                "reasoning": ["effort": "low"],
                 "temperature": 0.3,
                 "max_output_tokens": 2507,
                 "text": ["format": Self.quizFormat(questionCount: questionCount)],

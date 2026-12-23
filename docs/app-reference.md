@@ -268,7 +268,7 @@ HTTP разрешён только для host `localhost`; остальные �
 | Доступ к direct AI | Game Center/backend session не требуются; нужен локальный API key. Включение тумблера проверяет наличие ключа |
 | Ключ direct AI | `YANDEX_AI_API_KEY` из Run Scheme → Debug Keychain. Environment имеет приоритет; отвергнутый ключ удаляется из Keychain |
 | Provider endpoint | `POST https://ai.api.cloud.yandex.net/v1/responses`, `Authorization: Api-Key <key>`, `OpenAI-Project`, `x-data-logging-enabled: false`. Таймаут прямого запроса составляет 90 секунд. |
-| Direct body | Debug передаёт модель `aliceai-llm/latest`, инструкцию, строгую JSON-схему, `temperature=0.3`, `max_output_tokens=2507` и `store=false`. В `input` передаётся JSON-строка с `theme`, `locale`, `questionCount` и `difficulty`. |
+| Direct body | Debug передаёт модель `glm-5.4/latest`, инструкцию, строгую JSON-схему, `reasoning.effort=low`, `temperature=0.3`, `max_output_tokens=2507` и `store=false`. В `input` передаётся JSON-строка с `theme`, `locale`, `questionCount` и `difficulty`. |
 | Release | Direct service бросает `unavailableInRelease`; dev provider/ключи Debug не используются |
 
 Direct-парсер читает ответ Responses API и вложенный JSON викторины. Оба клиента сохраняют пояснения к ответам. Успех прямого запроса не проверяет доступность генерации через бэкенд.

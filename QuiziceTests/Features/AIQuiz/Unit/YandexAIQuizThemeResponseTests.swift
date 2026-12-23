@@ -95,6 +95,7 @@ final class YandexAIQuizThemeResponseTests: YandexAIQuizThemeServiceTestCase {
         let responseData = try JSONSerialization.data(withJSONObject: [
             "status": "completed",
             "output": [
+                ["type": "reasoning", "summary": []],
                 [
                     "type": "message",
                     "content": [[
