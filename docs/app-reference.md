@@ -267,11 +267,11 @@ HTTP разрешён только для host `localhost`; остальные �
 | Direct AI на устройстве | Выбирается при `quizice.debug.ai.use-direct-service=true`; без него используется backend AI |
 | Доступ к direct AI | Game Center/backend session не требуются; нужен локальный API key. Включение тумблера проверяет наличие ключа |
 | Ключ direct AI | `YANDEX_AI_API_KEY` из Run Scheme → Debug Keychain. Environment имеет приоритет; отвергнутый ключ удаляется из Keychain |
-| Provider endpoint | `POST https://ai.api.cloud.yandex.net/v1/responses`; `Authorization: Api-Key <key>`, `OpenAI-Project`, `x-data-logging-enabled: false` |
-| Direct body | `{prompt: {id}, input: <JSON-строка с theme, locale, questionCount, difficulty>, store: false}`. Project/prompt ID — константы `YandexAIQuizThemeService` |
+| Provider endpoint | `POST https://ai.api.cloud.yandex.net/v1/responses`, `Authorization: Api-Key <key>`, `OpenAI-Project`, `x-data-logging-enabled: false`. Таймаут прямого запроса составляет 90 секунд. |
+| Direct body | Debug передаёт модель `glm-5.4/latest`, инструкцию, строгую JSON-схему, `reasoning.effort=low`, `temperature=0.3`, `max_output_tokens=2507` и `store=false`. В `input` передаётся JSON-строка с `theme`, `locale`, `questionCount` и `difficulty`. |
 | Release | Direct service бросает `unavailableInRelease`; dev provider/ключи Debug не используются |
 
-Direct-парсер читает Responses envelope и вложенный JSON викторины; проверки не полностью совпадают с backend AI (например, допускается непустой `explanation`). Успех direct-запроса не проверяет доступность backend generation.
+Direct-парсер читает ответ Responses API и вложенный JSON викторины. Оба клиента сохраняют пояснения к ответам. Успех прямого запроса не проверяет доступность генерации через бэкенд.
 
 Источники: [выбор runtime](../Quizice/App/Lifecycle/AIQuizRuntimeDependencies.swift), [direct service](../Quizice/Features/AIQuiz/Data/AIQuizThemeService.swift), [Debug key store](../Quizice/App/Debug/DebugYandexAIAPIKeyStore.swift), [dev auth](../Quizice/Core/Authentication/GameCenterAuthenticationService.swift), [HTTP auth](../Quizice/Core/Authentication/HTTPAuthAPI.swift).
 

@@ -123,7 +123,7 @@ class YandexAIQuizThemeServiceTestCase: XCTestCase {
                 "question": "Вопрос \(index)?",
                 "answers": ["Ответ \(index)A", "Ответ \(index)B", "Ответ \(index)C", "Ответ \(index)D"],
                 "correctAnswer": "Ответ \(index)A",
-                "explanation": "This field is decoded but intentionally not persisted."
+                "explanation": "Объяснение ответа \(index)A"
             ]
         }
     }
